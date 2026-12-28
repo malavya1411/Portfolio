@@ -304,6 +304,7 @@ export const projects: Project[] = [
     badge: "Winner — Syrus 7.0",
     featured: true,
     year: "2026",
+    coverImage: "/images/agripulse.jpg",
     certificate: "/images/agripulse_certificate.jpg",
     status: "HACKATHON",
     categoryTag: "AI · FORECASTING · FULL-STACK",
