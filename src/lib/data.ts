@@ -230,6 +230,70 @@ export const skillGroups: SkillGroup[] = [
 
 export const projects: Project[] = [
   {
+    title: "AgriPulse",
+    slug: "agripulse",
+    summary:
+      "AI market and risk intelligence for agricultural supply chains, helping farmers decide where and when to sell.",
+    role: "Team Member (AlgoMinds)",
+    context: "Syrus 7.0 Hackathon — Winner, Sustainability Track (PS2)",
+    techStack: [
+      "React",
+      "Vite",
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "Python",
+      "LightGBM",
+      "Gemini",
+      "Supabase",
+      "PostgreSQL",
+      "SQLite",
+      "Open-Meteo",
+    ],
+    outcome:
+      "An end-to-end pipeline covering data cleaning, forecasting, backtesting, a multilingual agent and a mobile-first interface.",
+    tags: ["AI", "Full-Stack"],
+    github: "https://github.com/malavya1411/Syrus7_AlgoMinds",
+    demo: "https://agripulse-green.vercel.app/",
+    demoAvailableOnRequest: false,
+    badge: "Winner — Syrus 7.0",
+    featured: true,
+    year: "2026",
+    certificate: "/images/agripulse_certificate.jpg",
+    status: "HACKATHON",
+    categoryTag: "AI · FORECASTING · FULL-STACK",
+    dateString: "OCTOBER 2026 · SYRUS 7.0 HACKATHON · SUSTAINABILITY TRACK (PS2)",
+    features: [
+      "1–7 day mandi price forecasts",
+      "Mandi comparison by net return",
+      "Marathi, Hindi and English assistant with voice input",
+      "What-if scenarios for costs, spoilage and adoption",
+    ],
+    caseStudy: {
+      overview:
+        "AgriPulse is a mandi price forecasting and decision-support app built by Team AlgoMinds at Syrus 7.0. It recommends where and when to sell a crop for the best net return after transport and spoilage costs.",
+      problemStatement:
+        "The highest quoted mandi price isn't always the most profitable, because transport, spoilage and price movements affect what a farmer actually earns. AgriPulse combines these into one comparison across markets and days.",
+      architecture:
+        "A React + Vite PWA talks over REST to a Node/Express agent that uses Gemini function calling. The agent's tools call a FastAPI backend for ranking, forecasts, net returns, scenarios and salvage options. Data lives in Supabase (PostgreSQL), with a local SQLite fallback, and a LightGBM batch job generates forecasts from AGMARKNET data.",
+      technicalDecisions: [
+        "Quantile forecasting (P10/P50/P90) shows a price range instead of a single estimate.",
+        "A single net-return engine handles all money calculations, keeping results consistent.",
+        "Gemini works through 6 defined tools with a hallucination guard, grounding answers in backend data.",
+        "SQLite fallback keeps the demo usable if Supabase is unreachable.",
+      ],
+      challenges: [
+        "Accounting for price uncertainty, addressed with quantile forecasts",
+        "Keeping AI answers reliable, addressed with tool calling and a hallucination guard",
+        "Estimating how more farmers choosing a market affects price, modelled with a pooled crowd elasticity of −0.15",
+      ],
+      learnings: [
+        "A price forecast is more useful when turned into net earnings.",
+        "Stating assumptions and making key ones editable makes recommendations easier to judge.",
+      ],
+    },
+  },
+  {
     title: "CipherSentinel",
     slug: "cipher-sentinel",
     summary:
@@ -1175,6 +1239,16 @@ export const achievements: Achievement[] = [
     highlight: true,
     rank: "Top 10",
     certificate: "/images/ciphersentinel_certificate.jpg",
+  },
+  {
+    title: "Winner — Sustainability (PS2)",
+    event: "Syrus 7.0 Hackathon — VESIT (CodeCell++)",
+    description:
+      "Built AgriPulse with Team AlgoMinds — an AI market and risk intelligence platform for agricultural supply chains combining LightGBM quantile forecasts, a single net-return engine, and a multilingual Gemini assistant — winning the Sustainability Track (PS2).",
+    year: "2026",
+    highlight: true,
+    rank: "Winner",
+    certificate: "/images/agripulse_certificate.jpg",
   },
 ];
 
