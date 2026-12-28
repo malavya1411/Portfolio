@@ -784,7 +784,7 @@ export const projects: Project[] = [
     demo: "https://orbital-watch-bay.vercel.app/",
     demoAvailableOnRequest: false,
     badge: "Celestrak GP Ingestion",
-    featured: true,
+    featured: false,
     year: "2026",
     coverImage: "/images/orbital_watch.png",
     certificate: "/images/isro_hackathon_certificate.jpg",

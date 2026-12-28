@@ -87,9 +87,9 @@ export function Projects() {
   }, []);
 
   // Order for featured top 5 — inbox-os first
-  const FEATURED_ORDER = ["inbox-os", "git-stat", "code-explainer", "orbital-watch", "onboard-ai"];
+  const FEATURED_ORDER = ["inbox-os", "git-stat", "code-explainer", "agripulse", "onboard-ai"];
   // Order for hackathon featured top 5
-  const HACKATHON_ORDER = ["agripulse", "git-stat", "cipher-sentinel", "orbital-watch", "gig-shield", "onboard-ai", "crisis-sync"];
+  const HACKATHON_ORDER = ["agripulse", "git-stat", "cipher-sentinel", "orbital-watch", "jaldrishti", "gig-shield", "onboard-ai", "crisis-sync"];
   // Order for personal projects
   const PERSONAL_ORDER = ["git-stat", "inbox-os", "code-explainer", "distil", "canopyml", "code-scope", "ai-finder"];
 
