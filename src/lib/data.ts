@@ -230,6 +230,72 @@ export const skillGroups: SkillGroup[] = [
 
 export const projects: Project[] = [
   {
+    title: "CipherSentinel",
+    slug: "cipher-sentinel",
+    summary:
+      "Insider threat detection from encrypted traffic metadata, with explainable risk scores and no payload inspection.",
+    role: "Team Member",
+    context: "Hack on Track (24-Hour Hackathon), FCRIT Vashi — Top 10 Finalist",
+    techStack: [
+      "React",
+      "Vite",
+      "JavaScript",
+      "Python",
+      "FastAPI",
+      "scikit-learn",
+      "Zeek logs",
+      "Vercel",
+      "Render",
+    ],
+    outcome:
+      "A working pipeline and dashboard covering four scenarios: a large off-hours upload, a slow leak over eight days, repeated transfers through a rare client fingerprint, and a legitimate engineering release used as a false-positive check.",
+    tags: ["AI", "Full-Stack"],
+    github: "https://github.com/Hack-On-Tracks/CipherSentinel",
+    demo: "https://ciphersentinel1.vercel.app/",
+    demoAvailableOnRequest: false,
+    badge: "Top 10 — Hack on Track",
+    featured: false,
+    year: "2026",
+    coverImage: "/images/cipher_sentinel.jpg",
+    certificate: "/images/ciphersentinel_certificate.jpg",
+    status: "HACKATHON",
+    categoryTag: "SECURITY · AI · FASTAPI",
+    dateString: "OCTOBER 2026 · HACK ON TRACK",
+    features: [
+      "Explainable 0–100 risk scoring with Info, Review and High levels",
+      "Scenario replay and detection method comparison",
+      "Zeek and flow CSV ingestion",
+      "Device enrollment lab and file transfer demo that blocks cross-organization transfers",
+    ],
+    caseStudy: {
+      overview:
+        "CipherSentinel is a team-built hackathon prototype that flags possible data exfiltration without decrypting traffic. It studies bytes, timing, destinations and TLS fingerprints, then scores each user's activity from 0 to 100 and shows the evidence behind each alert.",
+      problemStatement:
+        "Encryption protects legitimate traffic, but it also hides insiders moving sensitive data out. A fixed volume threshold misses slow leaks kept below the limit. CipherSentinel compares activity against the user's own history and that of peers in the same role.",
+      architecture:
+        "A React + Vite frontend talks to a FastAPI backend. A Python pipeline ingests Zeek or flow CSV logs (or generates synthetic data), builds 15-minute and 24-hour windows, computes baselines, trains an Isolation Forest and writes scored alerts. Deployment is configured for Vercel and Render.",
+      technicalDecisions: [
+        "Metadata only, so no TLS interception is needed",
+        "Isolation Forest trained on benign history, since labelled insider attacks are scarce",
+        "Median/MAD baselines, which outliers distort less than mean and standard deviation",
+        "Five weighted signals: anomaly model (40), self deviation (20), destination policy (15), peer deviation (15), slow leak (10)",
+        "Recommend-only alerts, leaving restrictions to a human",
+        "Precomputed scores for replay, so the demo never retrains during a presentation",
+      ],
+      challenges: [
+        "Catching slow leaks below per-window limits, addressed with a 7-day accumulator",
+        "Reducing false positives on large engineering uploads, addressed with an explicit allow-list",
+        "Preventing evaluation leakage, addressed with chronological train/test splits",
+        "Connecting separately hosted frontend and backend, which needed explicit CORS origins",
+      ],
+      learnings: [
+        "Encrypted traffic still reveals useful behavioural patterns",
+        "Volume alone is a weak signal without user and peer context",
+        "Synthetic results show the logic is coherent, not that it works in a real network",
+      ],
+    },
+  },
+  {
     title: "Distil",
     slug: "distil",
     summary:
@@ -1099,6 +1165,16 @@ export const achievements: Achievement[] = [
     year: "2026",
     highlight: true,
     certificate: "/images/isro_hackathon_certificate.jpg",
+  },
+  {
+    title: "Top 10 Finalist",
+    event: "Hack on Track — FCRIT Vashi (AIDL)",
+    description:
+      "Built CipherSentinel — an insider threat detection prototype analyzing encrypted traffic metadata with explainable 0–100 risk scores and no payload inspection — securing a place among the Top 10 teams in the 24-hour hackathon.",
+    year: "2026",
+    highlight: true,
+    rank: "Top 10",
+    certificate: "/images/ciphersentinel_certificate.jpg",
   },
 ];
 
