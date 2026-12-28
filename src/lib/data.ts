@@ -230,6 +230,51 @@ export const skillGroups: SkillGroup[] = [
 
 export const projects: Project[] = [
   {
+    title: "JalDrishti",
+    slug: "jaldrishti",
+    summary:
+      "A Pune pilot for rain and hotspot-based flood awareness, with an auditable baseline.",
+    role: "Team Member (AlgoMinds)",
+    context: "Genesis Hackathon 2.0 — VESIT (Dept. of IT)",
+    techStack: ["Python", "Vercel", "Render"],
+    outcome:
+      "Built an auditable pilot covering an approximately 5 × 5 km window around Ekta Nagar and Vitthalwadi on Sinhagad Road, combining rainfall thresholds with known hotspots as a transparent baseline.",
+    tags: ["AI", "Full-Stack"],
+    github: "https://github.com/AlgoMinds1/JalDrishti",
+    demo: "https://jal-drishti-sepia.vercel.app/",
+    demoAvailableOnRequest: false,
+    badge: "Genesis Hackathon 2.0",
+    featured: false,
+    year: "2026",
+    coverImage: "/images/jaldrishti.jpg",
+    certificate: "/images/jaldrishti_certificate.jpg",
+    status: "HACKATHON",
+    categoryTag: "CIVIC TECH · PILOT · FULL-STACK",
+    dateString: "OCTOBER 2026 · GENESIS HACKATHON 2.0",
+    features: [
+      "Map with interactive layers, routing and custom controls",
+      "Landing page, sign-in page and navigation",
+      "Rain-threshold and hotspot baseline",
+    ],
+    caseStudy: {
+      overview:
+        "JalDrishti is a pilot covering an approximately 5 × 5 km window around Ekta Nagar and Vitthalwadi on Sinhagad Road. It currently uses rainfall thresholds combined with known hotspots as its baseline.",
+      problemStatement:
+        "Localised waterlogging can be hard to anticipate from city-wide weather updates. JalDrishti focuses on one neighbourhood, where rainfall and known trouble spots can be examined together.",
+      architecture:
+        "The repository separates the frontend, API, data pipeline, ML, source and trust components, with tests and deployment configs for Vercel and Render.",
+      technicalDecisions: [
+        "Started with a transparent rule-based baseline, which is easier to audit.",
+        "Limited the pilot to one small area.",
+        "Made no claim of predictive skill.",
+      ],
+      learnings: [
+        "Being clear about what a model can't yet do builds trust.",
+        "A simple baseline gives later models something to beat.",
+      ],
+    },
+  },
+  {
     title: "AgriPulse",
     slug: "agripulse",
     summary:
@@ -1249,6 +1294,15 @@ export const achievements: Achievement[] = [
     highlight: true,
     rank: "Winner",
     certificate: "/images/agripulse_certificate.jpg",
+  },
+  {
+    title: "Hackathon Participant",
+    event: "Genesis Hackathon 2.0 — VESIT (Dept. of IT)",
+    description:
+      "Built JalDrishti with Team AlgoMinds — a Pune pilot for rain and hotspot-based flood awareness around Ekta Nagar and Vitthalwadi on Sinhagad Road with an auditable rule-based baseline.",
+    year: "2026",
+    highlight: false,
+    certificate: "/images/jaldrishti_certificate.jpg",
   },
 ];
 
