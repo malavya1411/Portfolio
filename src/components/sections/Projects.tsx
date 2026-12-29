@@ -91,7 +91,7 @@ export function Projects() {
   // Order for hackathon featured top 5
   const HACKATHON_ORDER = ["agripulse", "git-stat", "cipher-sentinel", "orbital-watch", "jaldrishti", "gig-shield", "onboard-ai", "crisis-sync"];
   // Order for personal projects
-  const PERSONAL_ORDER = ["git-stat", "inbox-os", "code-explainer", "depcast", "distil", "canopyml", "code-scope", "ai-finder"];
+  const PERSONAL_ORDER = ["git-stat", "inbox-os", "code-explainer", "distil", "depcast", "canopyml", "code-scope", "ai-finder"];
 
   // Filter projects based on tabs
   const getFilteredProjects = () => {
