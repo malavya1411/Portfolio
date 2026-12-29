@@ -138,83 +138,169 @@ export function Achievements() {
           </p>
         </motion.div>
 
-        {/* ─── 1. TIMELINE TRACK WITH BALANCED SPACING & FLUID RESPONSIVENESS ─── */}
+        {/* ─── 1. TIMELINE TRACK WITH FLUID SPRING ANIMATIONS ─── */}
         <div className="relative mb-8 sm:mb-10 max-w-5xl mx-auto px-2 sm:px-4">
+          {/* Subtle edge fades for horizontal scroll on smaller viewports */}
+          <div className="pointer-events-none absolute left-2 sm:left-4 top-0 bottom-0 w-8 bg-gradient-to-r from-bg to-transparent z-20 lg:hidden" />
+          <div className="pointer-events-none absolute right-2 sm:right-4 top-0 bottom-0 w-8 bg-gradient-to-l from-bg to-transparent z-20 lg:hidden" />
+
           <div
             ref={timelineRef}
             aria-label="Achievement timeline"
-            className="overflow-x-auto py-2 scrollbar-none no-scrollbar snap-x relative w-full"
+            className="overflow-x-auto pt-4 pb-2 scrollbar-none no-scrollbar snap-x relative w-full"
           >
             <div className="flex items-start justify-between min-w-[780px] lg:min-w-0 w-full relative px-4 sm:px-6">
-              {/* Track Lines */}
-              <div className="absolute left-[34px] sm:left-[42px] right-[34px] sm:right-[42px] top-[39px] h-[2px] pointer-events-none z-0 hidden sm:block">
-                <div className="absolute inset-0 bg-border-strong/60" />
+              {/* Background + GPU-accelerated progress track aligned dead-center through the dot row */}
+              <div className="absolute left-[46px] sm:left-[56px] right-[46px] sm:right-[56px] top-[38px] h-[2px] -translate-y-1/2 pointer-events-none z-0 rounded-full overflow-hidden">
+                <div className="absolute inset-0 bg-border-strong/50" />
                 <motion.div
-                  className="absolute left-0 top-0 bottom-0 bg-gradient-to-r from-accent to-accent-hover"
+                  className="absolute inset-0 bg-gradient-to-r from-accent via-accent to-accent-hover origin-left will-change-transform"
                   initial={false}
                   animate={{
-                    width: total > 1 ? `${(activeIndex / (total - 1)) * 100}%` : "0%",
+                    scaleX: total > 1 ? activeIndex / (total - 1) : 0,
                   }}
-                  transition={{ duration: 0.55, ease: [0.25, 1, 0.5, 1] }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 220,
+                    damping: 30,
+                    mass: 0.9,
+                  }}
                 />
               </div>
 
               {orderedAchievements.map((item, idx) => {
                 const isActive = idx === activeIndex;
+                const isPast = idx < activeIndex;
+
                 return (
                   <button
                     key={item.title + idx}
                     onClick={() => goToSlide(idx)}
-                    className="flex flex-col items-center group relative cursor-pointer focus:outline-none snap-center shrink-0 lg:shrink lg:flex-1 z-10 w-[78px] sm:w-[86px] lg:w-auto px-0.5"
+                    title={`${item.title} — ${item.event} (${item.year})`}
+                    className="flex flex-col items-center group relative cursor-pointer focus:outline-none snap-center shrink-0 lg:shrink lg:flex-1 z-10 w-[64px] sm:w-[72px] lg:w-auto"
                     aria-label={`Go to ${item.title} (${item.year})`}
                     aria-current={isActive ? "true" : undefined}
                   >
-                    {/* Year / Date Label */}
-                    <span
-                      className={`text-xs sm:text-sm font-mono h-6 flex items-center justify-center transition-all duration-300 ${
-                        isActive
-                          ? "font-bold text-accent scale-110"
-                          : "font-semibold text-text-tertiary group-hover:text-text-secondary"
-                      }`}
+                    {/* Year Label */}
+                    <motion.span
+                      className="text-[11px] sm:text-xs font-mono h-5 flex items-center justify-center mb-1.5 select-none"
+                      animate={{
+                        opacity: isActive ? 1 : isPast ? 0.8 : 0.55,
+                        y: isActive ? -2 : 0,
+                      }}
+                      transition={{ type: "spring", stiffness: 320, damping: 26 }}
                     >
-                      {item.year}
-                    </span>
+                      <span
+                        className={
+                          isActive
+                            ? "font-bold text-accent"
+                            : isPast
+                              ? "font-semibold text-accent/75 group-hover:text-accent transition-colors"
+                              : "font-medium text-text-tertiary group-hover:text-text-secondary transition-colors"
+                        }
+                      >
+                        {item.year}
+                      </span>
+                    </motion.span>
 
-                    {/* Circular Node Row */}
-                    <div className="h-7 flex items-center justify-center relative w-full my-0.5">
+                    {/* Circular Node Row (centered at top-[38px] relative to parent) */}
+                    <div className="h-6 flex items-center justify-center relative w-full">
+                      {/* Gliding active halo */}
                       {isActive && (
-                        <motion.div
-                          layoutId="active-node-halo"
-                          className="absolute w-7 h-7 rounded-full bg-accent/20"
-                          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                        <motion.span
+                          layoutId="timeline-active-halo"
+                          className="absolute w-8 h-8 rounded-full bg-accent/20 ring-1 ring-accent/25 pointer-events-none"
+                          transition={{
+                            type: "spring",
+                            stiffness: 340,
+                            damping: 28,
+                            mass: 0.75,
+                          }}
                         />
                       )}
 
-                      <div
-                        className={`rounded-full transition-all duration-300 flex items-center justify-center relative z-10 ${
-                          isActive
-                            ? "w-6 h-6 bg-accent text-white shadow-lg shadow-accent/40 ring-4 ring-accent/20"
-                            : "w-4 h-4 bg-surface border-2 border-border-strong group-hover:border-accent group-hover:scale-125"
-                        }`}
-                      >
-                        {isActive && <div className="w-2 h-2 rounded-full bg-white animate-pulse" />}
-                      </div>
+                      {/* Gliding active node dot */}
+                      {isActive ? (
+                        <motion.span
+                          layoutId="timeline-active-dot"
+                          className="relative z-10 w-5 h-5 rounded-full bg-accent shadow-[0_0_16px_rgba(194,106,58,0.5)] flex items-center justify-center"
+                          transition={{
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 30,
+                            mass: 0.7,
+                          }}
+                        >
+                          <motion.span
+                            className="w-2 h-2 rounded-full bg-white"
+                            animate={{ scale: [1, 1.25, 1] }}
+                            transition={{
+                              duration: 1.8,
+                              repeat: Infinity,
+                              ease: "easeInOut",
+                            }}
+                          />
+                        </motion.span>
+                      ) : (
+                        <motion.span
+                          whileHover={{ scale: 1.3 }}
+                          whileTap={{ scale: 0.9 }}
+                          transition={{ type: "spring", stiffness: 450, damping: 22 }}
+                          className={`relative z-10 rounded-full transition-colors duration-200 ${
+                            isPast
+                              ? "w-3 h-3 bg-accent/85 ring-2 ring-accent/20 group-hover:bg-accent"
+                              : "w-3 h-3 bg-surface border-2 border-border-strong group-hover:border-accent"
+                          }`}
+                        />
+                      )}
                     </div>
 
-                    {/* Short Title Label below node */}
+                    {/* Hover Tooltip (desktop) */}
+                    <span className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-surface/95 backdrop-blur-sm border border-border-strong px-2 py-0.5 text-[10px] font-semibold text-text-primary shadow-md opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 hidden lg:block z-30">
+                      {item.title}
+                    </span>
+
+                    {/* Minimal dot marker caption (only short rank/index or blank space to avoid mid-word ellipses) */}
                     <span
-                      className={`mt-1 text-[11px] sm:text-xs leading-tight font-semibold transition-all duration-300 w-full text-center line-clamp-2 ${
+                      className={`mt-1.5 text-[10px] font-mono transition-colors duration-200 select-none ${
                         isActive
-                          ? "font-bold text-text-primary scale-105"
-                          : "text-text-tertiary opacity-80 group-hover:opacity-100"
+                          ? "text-accent font-bold"
+                          : isPast
+                            ? "text-text-tertiary/80 group-hover:text-text-secondary"
+                            : "text-text-tertiary/55 group-hover:text-text-secondary"
                       }`}
                     >
-                      {item.title}
+                      {String(idx + 1).padStart(2, "0")}
                     </span>
                   </button>
                 );
               })}
             </div>
+          </div>
+
+          {/* Smooth active milestone caption below the track — zero truncation */}
+          <div className="mt-2 h-11 flex items-center justify-center overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeIndex}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface/80 backdrop-blur-sm border border-border-strong/70 shadow-sm max-w-full"
+              >
+                <span className="text-[11px] font-mono font-bold text-accent shrink-0">
+                  {String(activeIndex + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
+                </span>
+                <span className="w-1 h-1 rounded-full bg-border-strong shrink-0" />
+                <span className="text-xs sm:text-sm font-bold text-text-primary truncate">
+                  {orderedAchievements[activeIndex].title}
+                </span>
+                <span className="hidden sm:inline text-xs text-text-secondary font-medium truncate">
+                  — {orderedAchievements[activeIndex].event}
+                </span>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
 
