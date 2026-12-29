@@ -25,6 +25,11 @@ function getIcon(a: Achievement) {
 }
 
 const orderedAchievements = [...achievements].reverse();
+
+function shortLabel(text: string) {
+  return text.split(/\s*[—–·]\s*/)[0].trim();
+}
+
 const TIMELINE_SPRING = {
   type: "spring" as const,
   stiffness: 300,
@@ -188,8 +193,8 @@ export function Achievements() {
                     aria-current={isActive ? "true" : undefined}
                   >
                     {/* Custom floating tooltip (desktop only, no native browser title collision) */}
-                    <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-surface border border-border-strong px-2.5 py-1 text-[11px] font-semibold text-text-primary shadow-md opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 hidden lg:block z-30">
-                      {item.title}
+                    <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-surface border border-border-strong px-2.5 py-1 text-[11px] font-semibold tracking-tight text-text-primary shadow-md opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 hidden lg:block z-30">
+                      {shortLabel(item.title)}
                     </span>
 
                     {/* Year Label */}
@@ -270,17 +275,18 @@ export function Achievements() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface border border-border-strong/70 shadow-sm max-w-full"
+                className="flex items-center gap-3 px-5 py-2 rounded-full bg-surface border border-border-strong/70 shadow-sm max-w-full"
               >
-                <span className="text-[11px] font-mono font-bold text-accent shrink-0">
+                <span className="text-[11px] font-mono tabular-nums font-bold tracking-wider text-accent shrink-0">
                   {String(activeIndex + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
                 </span>
-                <span className="w-1 h-1 rounded-full bg-border-strong shrink-0" />
-                <span className="text-xs sm:text-sm font-bold text-text-primary truncate">
-                  {orderedAchievements[activeIndex].title}
+                <span className="h-3.5 w-px bg-border-strong/80 shrink-0" />
+                <span className="text-sm sm:text-[15px] font-bold tracking-tight text-text-primary truncate">
+                  {shortLabel(orderedAchievements[activeIndex].title)}
                 </span>
-                <span className="hidden sm:inline text-xs text-text-secondary font-medium truncate">
-                  — {orderedAchievements[activeIndex].event}
+                <span className="hidden sm:inline-block h-1 w-1 rounded-full bg-accent/60 shrink-0" />
+                <span className="hidden sm:inline text-xs sm:text-[13px] font-medium tracking-tight text-text-secondary truncate">
+                  {shortLabel(orderedAchievements[activeIndex].event)}
                 </span>
               </motion.div>
             </AnimatePresence>
