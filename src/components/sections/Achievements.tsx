@@ -25,6 +25,12 @@ function getIcon(a: Achievement) {
 }
 
 const orderedAchievements = [...achievements].reverse();
+const TIMELINE_SPRING = {
+  type: "spring" as const,
+  stiffness: 300,
+  damping: 32,
+  mass: 0.8,
+};
 
 export function Achievements() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -147,24 +153,25 @@ export function Achievements() {
           <div
             ref={timelineRef}
             aria-label="Achievement timeline"
-            className="overflow-x-auto pt-4 pb-2 scrollbar-none no-scrollbar snap-x relative w-full"
+            className="overflow-x-auto pt-10 pb-2 scrollbar-none no-scrollbar snap-x relative w-full"
           >
-            <div className="flex items-start justify-between min-w-[780px] lg:min-w-0 w-full relative px-4 sm:px-6">
-              {/* Background + GPU-accelerated progress track aligned dead-center through the dot row */}
-              <div className="absolute left-[46px] sm:left-[56px] right-[46px] sm:right-[56px] top-[38px] h-[2px] -translate-y-1/2 pointer-events-none z-0 rounded-full overflow-hidden">
-                <div className="absolute inset-0 bg-border-strong/50" />
+            <div className="flex items-start min-w-[780px] lg:min-w-0 w-full relative">
+              {/* Background + GPU-accelerated progress track anchored to exact centers of first & last nodes */}
+              <div
+                className="absolute top-[38px] h-[2px] -translate-y-1/2 pointer-events-none z-0 rounded-full overflow-hidden"
+                style={{
+                  left: total > 0 ? `${50 / total}%` : "0%",
+                  right: total > 0 ? `${50 / total}%` : "0%",
+                }}
+              >
+                <div className="absolute inset-0 bg-border-strong/55" />
                 <motion.div
                   className="absolute inset-0 bg-gradient-to-r from-accent via-accent to-accent-hover origin-left will-change-transform"
                   initial={false}
                   animate={{
                     scaleX: total > 1 ? activeIndex / (total - 1) : 0,
                   }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 220,
-                    damping: 30,
-                    mass: 0.9,
-                  }}
+                  transition={TIMELINE_SPRING}
                 />
               </div>
 
@@ -176,19 +183,23 @@ export function Achievements() {
                   <button
                     key={item.title + idx}
                     onClick={() => goToSlide(idx)}
-                    title={`${item.title} — ${item.event} (${item.year})`}
-                    className="flex flex-col items-center group relative cursor-pointer focus:outline-none snap-center shrink-0 lg:shrink lg:flex-1 z-10 w-[64px] sm:w-[72px] lg:w-auto"
+                    className="flex-1 flex flex-col items-center group relative cursor-pointer focus:outline-none snap-center shrink-0 z-10"
                     aria-label={`Go to ${item.title} (${item.year})`}
                     aria-current={isActive ? "true" : undefined}
                   >
+                    {/* Custom floating tooltip (desktop only, no native browser title collision) */}
+                    <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-surface border border-border-strong px-2.5 py-1 text-[11px] font-semibold text-text-primary shadow-md opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 hidden lg:block z-30">
+                      {item.title}
+                    </span>
+
                     {/* Year Label */}
                     <motion.span
                       className="text-[11px] sm:text-xs font-mono h-5 flex items-center justify-center mb-1.5 select-none"
                       animate={{
-                        opacity: isActive ? 1 : isPast ? 0.8 : 0.55,
+                        opacity: isActive ? 1 : isPast ? 0.85 : 0.55,
                         y: isActive ? -2 : 0,
                       }}
-                      transition={{ type: "spring", stiffness: 320, damping: 26 }}
+                      transition={TIMELINE_SPRING}
                     >
                       <span
                         className={
@@ -203,33 +214,23 @@ export function Achievements() {
                       </span>
                     </motion.span>
 
-                    {/* Circular Node Row (centered at top-[38px] relative to parent) */}
+                    {/* Circular Node Row (center is h-5 (20px) + mb-1.5 (6px) + h-6/2 (12px) = 38px) */}
                     <div className="h-6 flex items-center justify-center relative w-full">
-                      {/* Gliding active halo */}
+                      {/* Gliding active halo — shares TIMELINE_SPRING with dot & progress bar */}
                       {isActive && (
                         <motion.span
                           layoutId="timeline-active-halo"
                           className="absolute w-8 h-8 rounded-full bg-accent/20 ring-1 ring-accent/25 pointer-events-none"
-                          transition={{
-                            type: "spring",
-                            stiffness: 340,
-                            damping: 28,
-                            mass: 0.75,
-                          }}
+                          transition={TIMELINE_SPRING}
                         />
                       )}
 
-                      {/* Gliding active node dot */}
+                      {/* Gliding active dot — shares TIMELINE_SPRING with halo & progress bar */}
                       {isActive ? (
                         <motion.span
                           layoutId="timeline-active-dot"
-                          className="relative z-10 w-5 h-5 rounded-full bg-accent shadow-[0_0_16px_rgba(194,106,58,0.5)] flex items-center justify-center"
-                          transition={{
-                            type: "spring",
-                            stiffness: 380,
-                            damping: 30,
-                            mass: 0.7,
-                          }}
+                          className="relative z-10 w-5 h-5 rounded-full bg-accent shadow-[0_0_16px_rgba(194,106,58,0.45)] flex items-center justify-center"
+                          transition={TIMELINE_SPRING}
                         >
                           <motion.span
                             className="w-2 h-2 rounded-full bg-white"
@@ -245,22 +246,17 @@ export function Achievements() {
                         <motion.span
                           whileHover={{ scale: 1.3 }}
                           whileTap={{ scale: 0.9 }}
-                          transition={{ type: "spring", stiffness: 450, damping: 22 }}
+                          transition={{ type: "spring", stiffness: 450, damping: 24 }}
                           className={`relative z-10 rounded-full transition-colors duration-200 ${
                             isPast
-                              ? "w-3 h-3 bg-accent/85 ring-2 ring-accent/20 group-hover:bg-accent"
+                              ? "w-3 h-3 bg-accent ring-2 ring-accent/20 group-hover:bg-accent-hover"
                               : "w-3 h-3 bg-surface border-2 border-border-strong group-hover:border-accent"
                           }`}
                         />
                       )}
                     </div>
 
-                    {/* Hover Tooltip (desktop) */}
-                    <span className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-surface/95 backdrop-blur-sm border border-border-strong px-2 py-0.5 text-[10px] font-semibold text-text-primary shadow-md opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 hidden lg:block z-30">
-                      {item.title}
-                    </span>
-
-                    {/* Minimal dot marker caption (only short rank/index or blank space to avoid mid-word ellipses) */}
+                    {/* Minimal index label */}
                     <span
                       className={`mt-1.5 text-[10px] font-mono transition-colors duration-200 select-none ${
                         isActive
@@ -278,16 +274,16 @@ export function Achievements() {
             </div>
           </div>
 
-          {/* Smooth active milestone caption below the track — zero truncation */}
-          <div className="mt-2 h-11 flex items-center justify-center overflow-hidden">
+          {/* Smooth active milestone caption below the track — zero truncation or shadow clipping */}
+          <div className="mt-3 min-h-[42px] flex items-center justify-center px-2">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeIndex}
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface/80 backdrop-blur-sm border border-border-strong/70 shadow-sm max-w-full"
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface border border-border-strong/70 shadow-sm max-w-full"
               >
                 <span className="text-[11px] font-mono font-bold text-accent shrink-0">
                   {String(activeIndex + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
