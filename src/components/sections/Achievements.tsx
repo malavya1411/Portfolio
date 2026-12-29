@@ -24,11 +24,13 @@ function getIcon(a: Achievement) {
   return Medal;
 }
 
+const orderedAchievements = [...achievements].reverse();
+
 export function Achievements() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [previewCert, setPreviewCert] = useState<string | null>(null);
-  const total = achievements.length;
+  const total = orderedAchievements.length;
   const pauseTimerRef = useRef<NodeJS.Timeout | null>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
 
@@ -157,7 +159,7 @@ export function Achievements() {
                 />
               </div>
 
-              {achievements.map((item, idx) => {
+              {orderedAchievements.map((item, idx) => {
                 const isActive = idx === activeIndex;
                 return (
                   <button
@@ -243,7 +245,7 @@ export function Achievements() {
 
           {/* Cards Stack Container */}
           <div className="relative w-full max-w-4xl h-[410px] sm:h-[450px] flex items-center justify-center">
-            {achievements.map((item, index) => {
+            {orderedAchievements.map((item, index) => {
               // Calculate relative circular offset
               let offset = index - activeIndex;
               if (offset < -Math.floor(total / 2)) offset += total;
