@@ -158,7 +158,7 @@ export function Achievements() {
             <div className="flex items-start min-w-[780px] lg:min-w-0 w-full relative">
               {/* Background + GPU-accelerated progress track anchored to exact centers of first & last nodes */}
               <div
-                className="absolute top-[38px] h-[2px] -translate-y-1/2 pointer-events-none z-0 rounded-full overflow-hidden"
+                className="absolute top-[44px] h-[2px] -translate-y-1/2 pointer-events-none z-0 rounded-full overflow-hidden"
                 style={{
                   left: total > 0 ? `${50 / total}%` : "0%",
                   right: total > 0 ? `${50 / total}%` : "0%",
@@ -194,9 +194,9 @@ export function Achievements() {
 
                     {/* Year Label */}
                     <motion.span
-                      className="text-[11px] sm:text-xs font-mono h-5 flex items-center justify-center mb-1.5 select-none"
+                      className="text-sm sm:text-base font-mono h-6 flex items-center justify-center mb-2 select-none"
                       animate={{
-                        opacity: isActive ? 1 : isPast ? 0.85 : 0.55,
+                        opacity: isActive ? 1 : isPast ? 0.92 : 0.78,
                         y: isActive ? -2 : 0,
                       }}
                       transition={TIMELINE_SPRING}
@@ -204,17 +204,17 @@ export function Achievements() {
                       <span
                         className={
                           isActive
-                            ? "font-bold text-accent"
+                            ? "font-extrabold text-accent"
                             : isPast
-                              ? "font-semibold text-accent/75 group-hover:text-accent transition-colors"
-                              : "font-medium text-text-tertiary group-hover:text-text-secondary transition-colors"
+                              ? "font-bold text-accent/85 group-hover:text-accent transition-colors"
+                              : "font-semibold text-text-secondary group-hover:text-text-primary transition-colors"
                         }
                       >
                         {item.year}
                       </span>
                     </motion.span>
 
-                    {/* Circular Node Row (center is h-5 (20px) + mb-1.5 (6px) + h-6/2 (12px) = 38px) */}
+                    {/* Circular Node Row (center is h-6 (24px) + mb-2 (8px) + h-6/2 (12px) = 44px) */}
                     <div className="h-6 flex items-center justify-center relative w-full">
                       {/* Gliding active halo — shares TIMELINE_SPRING with dot & progress bar */}
                       {isActive && (
@@ -255,19 +255,6 @@ export function Achievements() {
                         />
                       )}
                     </div>
-
-                    {/* Minimal index label */}
-                    <span
-                      className={`mt-1.5 text-[10px] font-mono transition-colors duration-200 select-none ${
-                        isActive
-                          ? "text-accent font-bold"
-                          : isPast
-                            ? "text-text-tertiary/80 group-hover:text-text-secondary"
-                            : "text-text-tertiary/55 group-hover:text-text-secondary"
-                      }`}
-                    >
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
                   </button>
                 );
               })}
