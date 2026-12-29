@@ -127,7 +127,7 @@ export function Achievements() {
       <Container>
         {/* Section Heading — Tightened Spacing & Bigger Typography */}
         <motion.div
-          className="mb-8 sm:mb-10 text-center max-w-2xl mx-auto"
+          className="mb-3 sm:mb-4 text-center max-w-2xl mx-auto"
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
@@ -153,7 +153,7 @@ export function Achievements() {
           <div
             ref={timelineRef}
             aria-label="Achievement timeline"
-            className="overflow-x-auto pt-10 pb-2 scrollbar-none no-scrollbar snap-x relative w-full"
+            className="overflow-x-auto lg:overflow-visible pt-4 pb-2 scrollbar-none no-scrollbar snap-x relative w-full"
           >
             <div className="flex items-start min-w-[780px] lg:min-w-0 w-full relative">
               {/* Background + GPU-accelerated progress track anchored to exact centers of first & last nodes */}
