@@ -230,6 +230,70 @@ export const skillGroups: SkillGroup[] = [
 
 export const projects: Project[] = [
   {
+    title: "DepCast",
+    slug: "depcast",
+    summary:
+      "npm dependency risk forecaster: see which packages are likely to go quiet before you're stuck with them.",
+    role: "Solo Developer",
+    context: "Personal Project",
+    techStack: [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Supabase",
+      "Python",
+      "LightGBM",
+      "ONNX Runtime",
+    ],
+    outcome:
+      'On a held-out 2024 test set of 2,413 rows, the model reached a PR-AUC of 0.775 against 0.745 for a "days since last release" baseline. Precision in the top 10% was 87.1% against 81.3%.',
+    tags: ["AI", "DevTools", "Full-Stack"],
+    github: "https://github.com/malavya1411/DepCast",
+    demo: "https://dep-cast.vercel.app/",
+    demoAvailableOnRequest: false,
+    badge: null,
+    featured: false,
+    year: "2026",
+    coverImage: "/images/depcast.jpg",
+    status: "COMPLETED",
+    categoryTag: "ML · DEVTOOLS · FULL-STACK",
+    dateString: "DECEMBER 2026 · PERSONAL PROJECT",
+    features: [
+      "High, Medium and Lower risk bands with factual status labels",
+      "Rule-based warning signals from release history",
+      "GitHub sign-in, saved projects and weekly re-scoring",
+      "CSV export protected against formula injection",
+    ],
+    caseStudy: {
+      overview:
+        "DepCast reads a project's package.json and ranks its direct npm dependencies by the risk of publishing no stable release in the next 24 months. It combines a LightGBM model with rule-based warning signals and is live at dep-cast.vercel.app.",
+      problemStatement:
+        "Teams depend on packages that can quietly stop shipping releases, and this is often noticed only when an upgrade or security fix is needed. DepCast flags that release risk early, using package metadata alone, without installing or running any scanned code.",
+      architecture:
+        "React 18 + Vite SPA on Vercel, and a Node.js + Express REST API on Render. A LightGBM model, trained in Python, is served in Node through ONNX Runtime. Supabase (PostgreSQL) handles caching and saved scans. Training and the live API share the same feature logic to avoid training-serving skew.",
+      technicalDecisions: [
+        "ONNX in Node over a Python service: no Python dependency in production",
+        "Download counts dropped from the model: the npm download API is heavily rate-limited, which hurts serving reliability",
+        'Risk bands over percentages: "Lower risk" instead of "Safe", to avoid overstating certainty',
+        "Fail loudly: the scorer throws an error instead of silently falling back to rules",
+      ],
+      challenges: [
+        "npm download API limits and gaps: resolved by shipping a model without download features",
+        "Training-serving skew: prevented with a shared feature module",
+        "Overstating certainty: addressed with risk bands and careful labels",
+        "Render cold starts: the first request can take 30–60 seconds (a known limitation)",
+      ],
+      learnings: [
+        "Check for data leakage and survivorship bias before trusting a metric",
+        "Always compare a model against a simple baseline",
+        "Report inconclusive results honestly, as with scoped packages here",
+        "Serving constraints can decide which features a model can use",
+      ],
+    },
+  },
+  {
     title: "JalDrishti",
     slug: "jaldrishti",
     summary:
